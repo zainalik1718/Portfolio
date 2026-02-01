@@ -1,0 +1,412 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #050505; /* Preserved from existing */
+  --foreground: #e8e8e8; /* Preserved from existing */
+  --card: #0a0a0a; /* Preserved from existing */
+  --card-foreground: #e8e8e8; /* Preserved from existing */
+  --popover: #0a0a0a; /* Preserved from existing */
+  --popover-foreground: #e8e8e8; /* Preserved from existing */
+  --primary: #ff0a3c; /* Preserved from existing */
+  --primary-foreground: #ffffff; /* Preserved from existing */
+  --secondary: #141414; /* Preserved from existing */
+  --secondary-foreground: #e8e8e8; /* Preserved from existing */
+  --muted: #1a1a1a; /* Preserved from existing */
+  --muted-foreground: #888888; /* Preserved from existing */
+  --accent: #00f0ff; /* Preserved from existing */
+  --accent-foreground: #050505; /* Preserved from existing */
+  --destructive: #ff0a3c; /* Preserved from existing */
+  --destructive-foreground: #ffffff; /* Preserved from existing */
+  --border: #1f1f1f; /* Preserved from existing */
+  --input: #1a1a1a; /* Preserved from existing */
+  --ring: #ff0a3c; /* Preserved from existing */
+  --chart-1: #ff0a3c; /* Preserved from existing */
+  --chart-2: #00f0ff; /* Preserved from existing */
+  --chart-3: #ff00ff; /* Preserved from existing */
+  --chart-4: #00ff88; /* Preserved from existing */
+  --chart-5: #ffaa00; /* Preserved from existing */
+  --radius: 0.25rem; /* Preserved from existing, diff had 0.625rem but existing takes precedence */
+  
+  /* ROG Gaming Colors (preserved from existing) */
+  --rog-red: #ff0a3c;
+  --rog-cyan: #00f0ff;
+  --rog-magenta: #ff00ff;
+  --rog-dark: #050505;
+  --rog-carbon: #0a0a0a;
+  --rog-steel: #1a1a1a;
+  --rog-glow: 0 0 20px rgba(255, 10, 60, 0.5);
+  --rog-glow-cyan: 0 0 20px rgba(0, 240, 255, 0.5);
+
+  /* Shadcn/ui sidebar colors (added from diff) */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  --font-sans: 'Orbitron', 'Geist', sans-serif; /* Preserved from existing */
+  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace; /* Preserved from existing */
+  --font-display: 'Orbitron', sans-serif; /* Preserved from existing */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-rog-red: var(--rog-red); /* Preserved from existing */
+  --color-rog-cyan: var(--rog-cyan); /* Preserved from existing */
+  --color-rog-magenta: var(--rog-magenta); /* Preserved from existing */
+  --color-rog-dark: var(--rog-dark); /* Preserved from existing */
+  --color-rog-carbon: var(--rog-carbon); /* Preserved from existing */
+  --color-rog-steel: var(--rog-steel); /* Preserved from existing */
+  --color-sidebar: var(--sidebar); /* Added from diff */
+  --color-sidebar-foreground: var(--sidebar-foreground); /* Added from diff */
+  --color-sidebar-primary: var(--sidebar-primary); /* Added from diff */
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground); /* Added from diff */
+  --color-sidebar-accent: var(--sidebar-accent); /* Added from diff */
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground); /* Added from diff */
+  --color-sidebar-border: var(--sidebar-border); /* Added from diff */
+  --color-sidebar-ring: var(--sidebar-ring); /* Added from diff */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background: #050505; /* Preserved from existing */
+  }
+  
+  ::selection { /* Preserved from existing */
+    background: rgba(255, 10, 60, 0.4);
+    color: #fff;
+  }
+  
+  ::-webkit-scrollbar { /* Preserved from existing */
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track { /* Preserved from existing */
+    background: #0a0a0a;
+  }
+  
+  ::-webkit-scrollbar-thumb { /* Preserved from existing */
+    background: linear-gradient(180deg, #ff0a3c, #ff0a3c80);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover { /* Preserved from existing */
+    background: #ff0a3c;
+  }
+}
+
+/* Glitch Effect */
+@keyframes glitch {
+  0% {
+    clip-path: polygon(0 2%, 100% 2%, 100% 5%, 0 5%);
+    transform: translate(-2px, 0);
+  }
+  10% {
+    clip-path: polygon(0 78%, 100% 78%, 100% 100%, 0 100%);
+    transform: translate(2px, 0);
+  }
+  20% {
+    clip-path: polygon(0 15%, 100% 15%, 100% 20%, 0 20%);
+    transform: translate(-1px, 0);
+  }
+  30% {
+    clip-path: polygon(0 45%, 100% 45%, 100% 55%, 0 55%);
+    transform: translate(1px, 0);
+  }
+  40% {
+    clip-path: polygon(0 65%, 100% 65%, 100% 70%, 0 70%);
+    transform: translate(-2px, 0);
+  }
+  50% {
+    clip-path: polygon(0 0%, 100% 0%, 100% 100%, 0 100%);
+    transform: translate(0, 0);
+  }
+  100% {
+    clip-path: polygon(0 0%, 100% 0%, 100% 100%, 0 100%);
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  10% { transform: skew(2deg); }
+  20% { transform: skew(-1deg); }
+  30% { transform: skew(3deg); }
+  40% { transform: skew(-2deg); }
+  50% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
+
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+  51% { opacity: 0.85; }
+  52% { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(255, 10, 60, 0.3),
+                0 0 40px rgba(255, 10, 60, 0.1);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(255, 10, 60, 0.5),
+                0 0 60px rgba(255, 10, 60, 0.2);
+  }
+}
+
+@keyframes cyber-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes data-stream {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+@keyframes boot-sequence {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: #ff0a3c; }
+}
+
+@keyframes hex-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes diagonal-slide {
+  0% { transform: translateX(-100%) translateY(100%); }
+  100% { transform: translateX(100%) translateY(-100%); }
+}
+
+.animate-glitch {
+  animation: glitch 2s infinite linear;
+}
+
+.animate-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  animation: scanlines 8s linear infinite;
+  pointer-events: none;
+}
+
+.animate-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Clip paths for angular designs */
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.clip-corner-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+}
+
+.clip-corner-tl {
+  clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%, 0 15px);
+}
+
+.clip-hexagon {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.clip-angular {
+  clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+}
+
+/* Gradient text */
+.text-gradient-rog {
+  background: linear-gradient(135deg, #ff0a3c, #ff6b8a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #00f0ff, #00ff88);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Border glow effects */
+.border-glow-red {
+  border: 1px solid rgba(255, 10, 60, 0.5);
+  box-shadow: 0 0 10px rgba(255, 10, 60, 0.2),
+              inset 0 0 10px rgba(255, 10, 60, 0.05);
+}
+
+.border-glow-cyan {
+  border: 1px solid rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2),
+              inset 0 0 10px rgba(0, 240, 255, 0.05);
+}
+
+/* Grid pattern background */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 10, 60, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 10, 60, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Carbon fiber pattern */
+.bg-carbon {
+  background:
+    linear-gradient(45deg, #0a0a0a 25%, transparent 25%),
+    linear-gradient(-45deg, #0a0a0a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #0a0a0a 75%),
+    linear-gradient(-45deg, transparent 75%, #0a0a0a 75%);
+  background-size: 4px 4px;
+  background-color: #050505;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* HUD corner decorations */
+.hud-corner {
+  position: relative;
+}
+
+.hud-corner::before,
+.hud-corner::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(255, 10, 60, 0.5);
+  border-style: solid;
+}
+
+.hud-corner::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.hud-corner::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
